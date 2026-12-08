@@ -38,7 +38,7 @@ if (filter) {
 }
 ---
 
-<section id="blog" class="space-y-12">
+<section id="blog" class="container space-y-12">
     {homepage ? <h2>{t.blog.title}</h2> : <h1 class="text-center">{title}</h1>}
 
     {!homepage && <FilterByTag collection="blog" lang={lang} />}

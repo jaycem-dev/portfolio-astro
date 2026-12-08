@@ -51,7 +51,7 @@ const { title, lang } = Astro.props;
         <Navbar lang={lang} />
         <ClientRouter fallback="swap" />
 
-        <main class="container min-h-[80vh] space-y-28 pt-20 pb-40">
+        <main class="min-h-[80vh] space-y-28 pt-20 pb-40">
             <slot />
         </main>
 

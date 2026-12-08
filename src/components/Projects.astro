@@ -24,38 +24,43 @@ if (filter) {
 }
 ---
 
-<section id="projects" class="space-y-12">
-    {homepage ? (
-        <h2>{t.projects.title}</h2>
-    ) : (
-        <h1 class="text-center">{title}</h1>
-    )}
+<section
+    id="projects"
+    class:list={[homepage && "bg-zinc-100 dark:bg-zinc-900"]}
+>
+    <div class:list={["container space-y-12", homepage && "py-10 sm:py-12"]}>
+        {homepage ? (
+            <h2>{t.projects.title}</h2>
+        ) : (
+            <h1 class="text-center">{title}</h1>
+        )}
 
-    {!homepage && <FilterByTag collection="projects" lang={lang} />}
+        {!homepage && <FilterByTag collection="projects" lang={lang} />}
 
-    <div class="grid gap-8 md:grid-cols-2">
-        {data.map((project) => (
-            <ProjectCard item={project} lang={lang} />
-        ))}
-    </div>
-
-    <!--if this component is rendered on the homepage, then render the link to all projects-->
-    {homepage && (
-        <div class="grid justify-end">
-            <Link
-                variant="outline"
-                class="group"
-                href={`/${t.routes.projects}`}
-                size="lg"
-                lang={lang}
-            >
-                <span>{t.projects.seeMore}</span>
-                <ArrowRightIcon
-                    class="transition-transform group-hover:translate-x-1"
-                    width={18}
-                    height={18}
-                />
-            </Link>
+        <div class="grid gap-8 md:grid-cols-2">
+            {data.map((project) => (
+                <ProjectCard item={project} lang={lang} />
+            ))}
         </div>
-    )}
+
+        <!--if this component is rendered on the homepage, then render the link to all projects-->
+        {homepage && (
+            <div class="grid justify-end">
+                <Link
+                    variant="outline"
+                    class="group"
+                    href={`/${t.routes.projects}`}
+                    size="lg"
+                    lang={lang}
+                >
+                    <span>{t.projects.seeMore}</span>
+                    <ArrowRightIcon
+                        class="transition-transform group-hover:translate-x-1"
+                        width={18}
+                        height={18}
+                    />
+                </Link>
+            </div>
+        )}
+    </div>
 </section>
