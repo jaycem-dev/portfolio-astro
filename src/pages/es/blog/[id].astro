@@ -30,22 +30,18 @@ const { Content } = await render(item);
             <!--date-->
             <p transition:name={"blog-date-" + item.id}>
                 <FormattedDate date={item.data.date} includeDay />
-                {
-                    item.data.updatedDate && (
-                        <>
-                            - Updated on{" "}
-                            <FormattedDate
-                                date={item.data.updatedDate}
-                                includeDay
-                            />
-                        </>
-                    )
-                }
+                {item.data.updatedDate && (
+                    <>
+                        - Updated on{" "}
+                        <FormattedDate
+                            date={item.data.updatedDate}
+                            includeDay
+                        />
+                    </>
+                )}
             </p>
 
-            <h1 transition:name={"blog-title-" + item.id}>
-                {item.data.title}
-            </h1>
+            <h1 transition:name={"blog-title-" + item.id}>{item.data.title}</h1>
             <p transition:name={"blog-desc-" + item.id}>
                 {item.data.description}
             </p>

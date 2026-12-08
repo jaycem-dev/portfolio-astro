@@ -21,14 +21,12 @@ const href = `/${t.routes.blog}/${cleanId}`;
 <div class="flex flex-col gap-4">
     <p class="text-base font-light" transition:name={"blog-date-" + item.id}>
         <FormattedDate date={item.data.date} includeDay />
-        {
-            item.data.updatedDate && (
-                <>
-                    - Updated on{" "}
-                    <FormattedDate date={item.data.updatedDate} includeDay />
-                </>
-            )
-        }
+        {item.data.updatedDate && (
+            <>
+                - Updated on{" "}
+                <FormattedDate date={item.data.updatedDate} includeDay />
+            </>
+        )}
     </p>
     <h3 transition:name={"blog-title-" + item.id}>
         <Link href={href} lang={lang} variant="link">
@@ -36,9 +34,7 @@ const href = `/${t.routes.blog}/${cleanId}`;
         </Link>
     </h3>
 
-    <p transition:name={"blog-desc-" + item.id}>
-        {item.data.description}
-    </p>
+    <p transition:name={"blog-desc-" + item.id}>{item.data.description}</p>
 
     <Link href={href} lang={lang} variant="link" class="inline-flex gap-2">
         {t.blog.readMore}

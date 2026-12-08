@@ -31,9 +31,7 @@ const navLinks: Navlinks[] = [
 ---
 
 <header class="border-b">
-    <div
-        class="container flex h-20 items-center justify-between overflow-hidden"
-    >
+    <div class="container flex h-20 items-center justify-between overflow-hidden">
         <nav>
             <ul class="flex items-center gap-4 sm:gap-8">
                 <li>
@@ -42,15 +40,13 @@ const navLinks: Navlinks[] = [
                         <span class="sr-only">Logo</span>
                     </Link>
                 </li>
-                {
-                    navLinks.map((link) => (
-                        <li>
-                            <Link href={link.href} variant="link" lang={lang}>
-                                {link.label}
-                            </Link>
-                        </li>
-                    ))
-                }
+                {navLinks.map((link) => (
+                    <li>
+                        <Link href={link.href} variant="link" lang={lang}>
+                            {link.label}
+                        </Link>
+                    </li>
+                ))}
             </ul>
         </nav>
 
@@ -59,14 +55,14 @@ const navLinks: Navlinks[] = [
                 <Link
                     variant="ghost"
                     href={lang === "en" ? "/es/" : "/"}
-                    aria-label={lang === "en"
-                        ? "Switch to Spanish"
-                        : "Cambiar a Inglés"}
+                    aria-label={
+                        lang === "en" ? "Switch to Spanish" : "Cambiar a Inglés"
+                    }
                 >
                     <GlobeIcon width={18} height={18} />
-                    <span class="text-sm font-medium"
-                        >{lang === "en" ? "ES" : "EN"}</span
-                    >
+                    <span class="text-sm font-medium">
+                        {lang === "en" ? "ES" : "EN"}
+                    </span>
                 </Link>
             </li>
             <li>

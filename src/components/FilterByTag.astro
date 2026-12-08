@@ -35,43 +35,43 @@ if (collection === "projects") {
             <TagsIcon width={30} height={30} />
         </li>
 
-        {
-            isTagPage && (
-                <li>
-                    <Link
-                        variant="ghost"
-                        size="icon"
-                        href={`/${t.routes[collection]}`}
-                        lang={lang}
-                        aria-label={t.common.clear}
-                    >
-                        <CloseIcon width={18} height={18} />
-                    </Link>
-                </li>
-            )
-        }
+        {isTagPage && (
+            <li>
+                <Link
+                    variant="ghost"
+                    size="icon"
+                    href={`/${t.routes[collection]}`}
+                    lang={lang}
+                    aria-label={t.common.clear}
+                >
+                    <CloseIcon width={18} height={18} />
+                </Link>
+            </li>
+        )}
 
-        {
-            tags.map((tag) => (
-                <li>
-                    <Link
-                        variant="ghost"
-                        class={`relative ${tag.tag === subpath && "text-primary-foreground hover:text-primary-foreground"} `}
-                        href={`/${t.routes[collection]}/tag/${tag.tag}`}
-                        lang={lang}
-                        transition:name={collection + tag.tag}
-                    >
-                        #{tag.tag}
-                        {tag.tag === subpath && (
-                            // If the current path match the name of the tag, then render the link bg
-                            <div
-                                class="bg-primary absolute inset-0 -z-10 rounded-lg"
-                                transition:name="filter-btn"
-                            />
-                        )}
-                    </Link>
-                </li>
-            ))
-        }
+        {tags.map((tag) => (
+            <li>
+                <Link
+                    variant="ghost"
+                    class:list={[
+                        "relative",
+                        tag.tag === subpath &&
+                            "text-primary-foreground hover:text-primary-foreground",
+                    ]}
+                    href={`/${t.routes[collection]}/tag/${tag.tag}`}
+                    lang={lang}
+                    transition:name={collection + tag.tag}
+                >
+                    #{tag.tag}
+                    {tag.tag === subpath && (
+                        // If the current path match the name of the tag, then render the link bg
+                        <div
+                            class="bg-primary absolute inset-0 -z-10 rounded-lg"
+                            transition:name="filter-btn"
+                        />
+                    )}
+                </Link>
+            </li>
+        ))}
     </ul>
 </div>

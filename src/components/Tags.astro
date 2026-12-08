@@ -17,18 +17,16 @@ const t = getTranslations(lang);
     <li>
         <TagsIcon width={30} height={30} />
     </li>
-    {
-        tags.map((tag) => (
-            <li>
-                <Link
-                    variant="secondary"
-                    size="sm"
-                    href={`/${t.routes[type]}/tag/${tag}`}
-                    lang={lang}
-                >
-                    #{tag}
-                </Link>
-            </li>
-        ))
-    }
+    {tags.map((tag) => (
+        <li>
+            <Link
+                variant="secondary"
+                size="sm"
+                href={`/${t.routes[type]}/tag/${tag}`}
+                lang={lang}
+            >
+                #{tag}
+            </Link>
+        </li>
+    ))}
 </ul>
