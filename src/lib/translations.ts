@@ -3,7 +3,7 @@ export type Locale = "en" | "es";
 export const translations = {
     en: {
         hero: {
-            name: "Jordan - Software Developer",
+            name: "J.C. (jaycem)",
             title: "I enjoy",
             subtitle: "simplicity.",
             contact: "Contact",
@@ -32,7 +32,7 @@ export const translations = {
     },
     es: {
         hero: {
-            name: "Jordan - Desarrollador de Software",
+            name: "J.C. (jaycem)",
             title: "Disfruto la",
             subtitle: "simplicidad.",
             contact: "Contacto",
