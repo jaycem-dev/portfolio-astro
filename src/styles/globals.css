@@ -4,9 +4,28 @@
 @theme inline {
     --font-sans: var(--font-inter);
     --font-mono: var(--font-jetbrains-mono);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
 }
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
     --background: hsl(0, 0%, 100%);
@@ -54,32 +73,11 @@
 }
 
 @theme {
-    --color-border: var(--border);
-    --color-input: var(--input);
-    --color-ring: var(--ring);
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-primary: var(--primary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-destructive: var(--destructive);
-    --color-destructive-foreground: var(--destructive-foreground);
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-accent: var(--accent);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-card: var(--card);
-    --color-card-foreground: var(--card-foreground);
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
     --animate-gradient: gradient 5s infinite;
     --animate-fade: fade 0.4s ease-in;
-    --animate-fade-left: fade-left linear both;
-    --animate-scale-up: scale-up linear both;
     --animate-fade-up-500: fade-up ease-out 0.5s forwards;
     --animate-fade-up-600: fade-up ease-out 0.6s forwards;
     --animate-fade-up-700: fade-up ease-out 0.7s forwards;
@@ -103,16 +101,6 @@
             opacity: 1;
         }
     }
-    @keyframes fade-left {
-        from {
-            transform: translateX(20px);
-            opacity: 0;
-        }
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
     @keyframes fade-up {
         from {
             transform: translateY(40px);
@@ -123,16 +111,6 @@
             opacity: 1;
         }
     }
-    @keyframes scale-up {
-        from {
-            opacity: 0;
-            scale: 0.5;
-        }
-        to {
-            opacity: 1;
-            scale: 1;
-        }
-    }
 }
 
 @utility container {
@@ -140,37 +118,31 @@
     padding-inline: 1rem;
 }
 
-* {
-    @apply border-border;
-}
+@layer base {
+    * {
+        @apply border-border;
+    }
 
-h1,
-.h1 {
-    @apply text-6xl font-bold uppercase lg:text-7xl 2xl:text-8xl;
-}
-h2,
-.h2 {
-    @apply text-4xl font-bold;
-}
-h3,
-.h3 {
-    @apply text-3xl font-bold;
-}
-h4,
-.h4 {
-    @apply leading-6;
-}
+    h1,
+    .h1 {
+        @apply text-6xl font-bold uppercase lg:text-7xl 2xl:text-8xl;
+    }
+    h2,
+    .h2 {
+        @apply text-4xl font-bold;
+    }
+    h3,
+    .h3 {
+        @apply text-3xl font-bold;
+    }
+    h4,
+    .h4 {
+        @apply leading-6;
+    }
 
-p {
-    @apply text-lg text-zinc-600 dark:text-zinc-400;
-}
-
-.fade-left {
-    @apply animate-fade-left [animation-range:cover_5%_cover_40%] [animation-timeline:view()];
-}
-
-.scale-up {
-    @apply animate-scale-up [animation-range:cover_5%_cover_40%] [animation-timeline:view()];
+    p {
+        @apply text-lg text-zinc-600 dark:text-zinc-400;
+    }
 }
 
 ::view-transition-group(navbar) {
@@ -180,25 +152,6 @@ p {
 .line {
     display: inline-block;
     width: 100%;
-}
-
-/* transformerNotationDiff */
-.line.diff.add {
-    background-color: #0505;
-}
-
-.line.diff.remove {
-    background-color: #8005;
-}
-
-.line.diff.add:before {
-    content: "+ ";
-    opacity: 0.6;
-}
-
-.line.diff.remove:before {
-    content: "- ";
-    opacity: 0.6;
 }
 
 /*Shiki theme override*/
