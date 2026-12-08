@@ -76,23 +76,9 @@
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
-    --animate-gradient: gradient 5s infinite;
     --animate-fade: fade 0.4s ease-in;
     --animate-fade-up-500: fade-up ease-out 0.5s forwards;
-    --animate-fade-up-600: fade-up ease-out 0.6s forwards;
-    --animate-fade-up-700: fade-up ease-out 0.7s forwards;
 
-    @keyframes gradient {
-        0%,
-        100% {
-            background-size: 200% 200%;
-            background-position: left center;
-        }
-        50% {
-            background-size: 200% 200%;
-            background-position: right center;
-        }
-    }
     @keyframes fade {
         from {
             opacity: 0;
@@ -123,30 +109,22 @@
         @apply border-border;
     }
 
-    h1,
-    .h1 {
-        @apply text-6xl font-bold uppercase lg:text-7xl 2xl:text-8xl;
+    h1 {
+        @apply text-6xl font-bold lg:text-7xl 2xl:text-8xl;
     }
-    h2,
-    .h2 {
+    h2 {
         @apply text-4xl font-bold;
     }
-    h3,
-    .h3 {
+    h3 {
         @apply text-3xl font-bold;
     }
-    h4,
-    .h4 {
+    h4 {
         @apply leading-6;
     }
 
     p {
         @apply text-lg text-zinc-600 dark:text-zinc-400;
     }
-}
-
-::view-transition-group(navbar) {
-    z-index: 50;
 }
 
 .line {
