@@ -21,7 +21,6 @@ export default defineConfig({
         },
     },
     integrations: [sitemap()],
-    experimental: {},
     vite: {
         plugins: [tailwindcss()],
     },
