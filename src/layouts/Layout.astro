@@ -3,7 +3,7 @@ import Navbar from "@components/Navbar.astro";
 import Footer from "@components/Footer.astro";
 import "@/styles/globals.css";
 import { ClientRouter } from "astro:transitions";
-import "@fontsource-variable/inter"; // font
+import { Font } from "astro:assets";
 import type { Locale } from "@lib/translations";
 
 interface Props {
@@ -15,6 +15,8 @@ const { title, lang } = Astro.props;
 
 <html lang={lang}>
     <head>
+        <Font cssVariable="--font-inter" preload />
+        <Font cssVariable="--font-jetbrains-mono" />
         <meta charset="UTF-8" />
         <meta name="description" content="Astro description" />
         <meta name="viewport" content="width=device-width" />
